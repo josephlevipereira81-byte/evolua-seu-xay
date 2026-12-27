@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evolua Seu Xay</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:radial-gradient(1200px 700px at 50% -10%,#2b1b4d 0%,#120826 45%,#070313 100%);color:#f3efff;min-height:100dvh}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff9,transparent),radial-gradient(2px 2px at 85% 60%,#cdb9ff88,transparent),radial-gradient(1.5px 1.5px at 40% 75%,#fff7,transparent),radial-gradient(2px 2px at 10% 85%,#ffe9a888,transparent)}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 96px;position:relative}
+h1{font-size:34px;letter-spacing:.5px;background:linear-gradient(90deg,#ffe9a8,#cdb9ff,#8fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.sub{text-align:center;color:#b9a8e8;margin:6px 0 18px;font-size:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(205,185,255,.25);border-radius:20px;padding:18px;margin-bottom:14px;backdrop-filter:blur(8px)}
+label{display:block;font-size:13px;color:#cdb9ff;margin:10px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(205,185,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;background:linear-gradient(90deg,#7b4dff,#b04dff);color:#fff}
+button.gold{background:linear-gradient(90deg,#d9a441,#f5d67b);color:#2a1a00}
+button.ghost{background:rgba(255,255,255,.08);color:#e9e2ff;border:1px solid rgba(205,185,255,.3)}
+.err{color:#ff9db1;font-size:14px;margin-top:10px;min-height:18px;text-align:center}
+.ok{color:#9dffc4;font-size:14px;margin-top:10px;text-align:center}
+.xay{font-size:92px;text-align:center;line-height:1.1;filter:drop-shadow(0 0 24px #7b4dff88);animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.profile{display:flex;gap:14px;align-items:center}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #cdb9ff;background:#241243;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}
+.name{font-size:20px;font-weight:800}
+.muted{color:#b9a8e8;font-size:13px}
+.chip{display:inline-block;background:rgba(205,185,255,.15);border:1px solid rgba(205,185,255,.35);padding:3px 10px;border-radius:999px;font-size:12px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{padding:20px 12px;text-align:center;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(205,185,255,.25)}
+.mode .ic{font-size:34px}.mode b{display:block;margin-top:8px}.mode span{font-size:12px;color:#b9a8e8}
+.rank-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.rank-row:last-child{border-bottom:0}
+.pos{font-size:20px;font-weight:900;width:36px;text-align:center}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(10,5,26,.92);border-top:1px solid rgba(205,185,255,.25);display:flex;backdrop-filter:blur(10px)}
+.tabs button{flex:1;background:none;color:#b9a8e8;margin:0;padding:12px 4px calc(12px + env(safe-area-inset-bottom));font-size:13px;border-radius:0}
+.tabs button.on{color:#ffe9a8}
+.hidden{display:none}
+h2{font-size:20px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <h1>EVOLUA SEU XAY</h1>
+  <p class="sub">Gire o RNG. Colecione. Evolua. Batalhe.</p>
+
+  <section id="auth" class="card">
+    <div class="xay">🌌</div>
+    <label>Nome de usuário</label>
+    <input id="user" autocomplete="username" placeholder="ex.: josephlevi">
+    <label>Senha</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="sua senha">
+    <button id="loginBtn" class="gold">Entrar</button>
+    <button id="registerBtn" class="ghost">Criar conta</button>
+    <p id="authMsg" class="err"></p>
+  </section>
+
+  <main id="app" class="hidden">
+    <section id="tab-home">
+      <div class="card profile">
+        <div id="avatarBox" class="avatar">✦</div>
+        <div>
+          <div class="name" id="displayName">Treinador</div>
+          <div class="muted" id="userLine">@usuario</div>
+          <span class="chip" id="idChip">XAY-000001</span>
+          <span class="chip">✓ Conta salva</span>
+        </div>
+      </div>
+      <div class="card"><div class="xay">🐾</div>
+        <p class="sub" style="margin:0">Seu Xay está esperando o RNG abrir.</p></div>
+      <div class="grid">
+        <div class="mode"><div class="ic">🎲</div><b>RNG</b><span>em breve</span></div>
+        <div class="mode"><div class="ic">📚</div><b>Coleção</b><span>em breve</span></div>
+        <div class="mode"><div class="ic">⚔️</div><b>Batalha PvP</b><span>em breve</span></div>
+        <div class="mode"><div class="ic">🏆</div><b>Ranking</b><span>global</span></div>
+      </div>
+    </section>
+
+    <section id="tab-rank" class="hidden">
+      <div class="card"><h2>🏆 Ranking global</h2><div id="rankList"></div>
+      <p class="muted" style="margin-top:10px">Critério atual: Pontos de Prestígio (pioneirismo, perfil completo, presença e tempo de conta). Com PvP e coleção, vira poder e vitórias.</p></div>
+    </section>
+
+    <section id="tab-profile" class="hidden">
+      <div class="card">
+        <h2>Meu perfil</h2>
+        <div class="profile">
+          <div id="avatarBox2" class="avatar">✦</div>
+          <div><div class="name" id="displayName2">Treinador</div>
+          <div class="muted" id="idLine">XAY-000001</div></div>
+        </div>
+        <label>Foto de perfil (do dispositivo)</label>
+        <input id="photo" type="file" accept="image/*">
+        <label>Nome de exibição</label>
+        <input id="editName" placeholder="como os outros te veem">
+        <label>Frase de treinador</label>
+        <input id="editPhrase" placeholder="sua frase">
+        <button id="saveProfile" class="gold">Salvar perfil</button>
+        <p id="profileMsg" class="ok"></p>
+        <button id="logoutBtn" class="ghost">Sair da conta</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav id="tabs" class="tabs hidden">
+  <button data-tab="home" class="on">🏠 Início</button>
+  <button data-tab="rank">🏆 Ranking</button>
+  <button data-tab="profile">👤 Perfil</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const load=()=>JSON.parse(localStorage.getItem('xay_accounts')||'[]');
+const save=a=>localStorage.setItem('xay_accounts',JSON.stringify(a));
+let me=null;
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function prestige(a){let p=0;const all=load();const idx=all.findIndex(x=>x.user===a.user);p+=Math.max(0,300-idx*25);if(a.photo)p+=40;if(a.phrase)p+=25;if(a.display&&a.display!==a.user)p+=25;p+=Math.min(200,(a.logins||1)*4);p+=Math.min(120,Math.floor((Date.now()-a.created)/86400000)*6);return p}
+function render(){
+  $('auth').classList.toggle('hidden',!!me);
+  $('app').classList.toggle('hidden',!me);
+  $('tabs').classList.toggle('hidden',!me);
+  if(!me)return;
+  $('displayName').textContent=me.display||me.user;
+  $('displayName2').textContent=me.display||me.user;
+  $('userLine').textContent='@'+me.user+(me.phrase?' · '+me.phrase:'');
+  $('idChip').textContent=me.id;$('idLine').textContent=me.id+' · ✓ Conta salva';
+  $('editName').value=me.display||'';$('editPhrase').value=me.phrase||'';
+  for(const id of['avatarBox','avatarBox2']){
+    const box=$(id);
+    if(me.photo){box.innerHTML='';const img=document.createElement('img');img.src=me.photo;img.className='avatar';img.style.border='0';box.replaceWith(img);img.id=id;}
+    else{box.textContent='✦';}
+  }
+  const all=load().map(a=>({...a,pts:prestige(a)})).sort((a,b)=>b.pts-a.pts||a.created-b.created);
+  $('rankList').innerHTML=all.map((a,i)=>`<div class="rank-row"><div class="pos">${['🥇','🥈','🥉'][i]||(i+1)+'º'}</div><div style="flex:1"><b>${a.display||a.user}</b><div class="muted">@${a.user} · ${a.id}</div></div><b>${a.pts} pts</b></div>`).join('')||'<p class="muted">Nenhum treinador ainda.</p>';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  for(const t of['home','rank','profile'])$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab);
+});
+$('registerBtn').onclick=async()=>{
+  const user=$('user').value.trim().toLowerCase(),pass=$('pass').value;
+  if(user.length<3)return $('authMsg').textContent='Usuário precisa de pelo menos 3 letras.';
+  if(pass.length<4)return $('authMsg').textContent='Senha precisa de pelo menos 4 caracteres.';
+  const all=load();
+  if(all.some(a=>a.user===user))return $('authMsg').textContent='Esse usuário já existe. Tenta entrar.';
+  const acc={user,pass:await hash(pass),id:'XAY-'+String(all.length+1).padStart(6,'0'),display:user,phrase:'',photo:'',created:Date.now(),logins:1};
+  all.push(acc);save(all);me=acc;localStorage.setItem('xay_session',user);render();
+};
+$('loginBtn').onclick=async()=>{
+  const user=$('user').value.trim().toLowerCase(),pass=$('pass').value;
+  const all=load();const acc=all.find(a=>a.user===user);
+  if(!acc||acc.pass!==await hash(pass))return $('authMsg').textContent='Usuário ou senha incorretos.';
+  acc.logins=(acc.logins||0)+1;save(all);me=acc;localStorage.setItem('xay_session',user);render();
+};
+$('saveProfile').onclick=()=>{
+  const all=load();const acc=all.find(a=>a.user===me.user);
+  acc.display=$('editName').value.trim()||me.user;acc.phrase=$('editPhrase').value.trim();
+  save(all);me=acc;$('profileMsg').textContent='✓ Perfil salvo';render();
+};
+$('photo').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{const all=load();const acc=all.find(a=>a.user===me.user);acc.photo=reader.result;save(all);me=acc;$('profileMsg').textContent='✓ Foto salva';render();};
+  reader.readAsDataURL(file);
+};
+$('logoutBtn').onclick=()=>{me=null;localStorage.removeItem('xay_session');render();};
+const session=localStorage.getItem('xay_session');
+if(session){me=load().find(a=>a.user===session)||null;}
+render();
+</script>
+</body>
+</html>
